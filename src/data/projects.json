@@ -6,8 +6,8 @@
     "category": "Client Platform",
     "type": "Production",
     "year": "2025–Present",
-    "description": "Improved a live travel platform through Laravel API caching, ERPNext 13-to-14 upgrade, production investigations, and S3 gallery delivery.",
-    "contribution": "Around 5× faster repeat API responses after cache warm-up; package gallery delivery moved off the application server.",
+    "description": "Built and maintained Laravel APIs, ERP exports and approval workflows; improved production performance, upgraded ERPNext 13 to 14, and moved package galleries to S3.",
+    "contribution": "Earlier export recovery and backend approval work retained; newer repeat API responses are about 5× faster after cache warm-up, with package galleries served from S3.",
     "tech": [
       "Laravel",
       "PHP",
@@ -15,7 +15,10 @@
       "ERPNext",
       "React",
       "Apache",
-      "AWS S3"
+      "AWS S3",
+      "Docker",
+      "MySQL",
+      "Nginx"
     ],
     "caseStudySlug": "kesari-select-backend",
     "logo": "/Footer_logo-new.6076b51f76fa6ba0f5b7.webp",

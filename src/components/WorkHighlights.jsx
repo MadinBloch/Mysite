@@ -4,8 +4,10 @@ import projects from '../data/projects.json'
 import { CASE_STUDIES } from '../data/caseStudies'
 import { kesariPageLoad } from '../data/siteStats'
 
+const projectsBySlug = new Map(projects.filter(project => project.caseStudySlug).map(project => [project.caseStudySlug, project]))
+const projectsByTitle = new Map(projects.map(project => [project.title, project]))
 const cases = ['kesari-select-backend', 'email-campaign-engine', 'smart-print-operations']
-const more = ['HRM System', 'DevCommand AI', 'Book Server'].map(title => projects.find(project => project.title === title))
+const more = ['HRM System', 'DevCommand AI', 'Book Server'].map(title => projectsByTitle.get(title)).filter(Boolean)
 
 function CaseFigure({ slug, study }) {
   if (slug === 'kesari-select-backend') {
@@ -49,7 +51,7 @@ function CaseFigure({ slug, study }) {
 }
 
 function CaseCard({ slug }) {
-  const project = projects.find(item => item.caseStudySlug === slug)
+  const project = projectsBySlug.get(slug)
   const study = CASE_STUDIES[slug]
   return (
     <article className="case-spread">
@@ -58,6 +60,9 @@ function CaseCard({ slug }) {
         <p className="bp-label"><span>{study.number}</span> / {project.category} · {project.year}</p>
         <h3><Link to={'/projects/' + slug}>{project.title}</Link></h3>
         <p>{project.description}</p>
+        {slug === 'kesari-select-backend' && (
+          <p className="portfolio-meta mt-3">Earlier work retained: ERP export recovery, backend approval checks and production release support. New work: API caching, ERPNext 13 → 14 and S3 gallery delivery.</p>
+        )}
         <ul className="bp-chips" aria-label="Technologies">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
         <Link to={'/projects/' + slug} aria-label={'Read case study for ' + project.title} className="bp-text-link">Read case study <FiArrowUpRight aria-hidden="true" /></Link>
       </div>

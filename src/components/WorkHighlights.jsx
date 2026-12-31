@@ -58,6 +58,9 @@ function CaseCard({ slug }) {
         <p className="bp-label"><span>{study.number}</span> / {project.category} · {project.year}</p>
         <h3><Link to={'/projects/' + slug}>{project.title}</Link></h3>
         <p>{project.description}</p>
+        {slug === 'kesari-select-backend' && (
+          <p className="portfolio-meta mt-3">Earlier work retained: ERP export recovery, backend approval checks and production release support. New work: API caching, ERPNext 13 → 14 and S3 gallery delivery.</p>
+        )}
         <ul className="bp-chips" aria-label="Technologies">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
         <Link to={'/projects/' + slug} aria-label={'Read case study for ' + project.title} className="bp-text-link">Read case study <FiArrowUpRight aria-hidden="true" /></Link>
       </div>

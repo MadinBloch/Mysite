@@ -4,8 +4,10 @@ import projects from '../data/projects.json'
 import { CASE_STUDIES } from '../data/caseStudies'
 import { kesariPageLoad } from '../data/siteStats'
 
+const projectsBySlug = new Map(projects.filter(project => project.caseStudySlug).map(project => [project.caseStudySlug, project]))
+const projectsByTitle = new Map(projects.map(project => [project.title, project]))
 const cases = ['kesari-select-backend', 'email-campaign-engine', 'smart-print-operations']
-const more = ['HRM System', 'DevCommand AI', 'Book Server'].map(title => projects.find(project => project.title === title))
+const more = ['HRM System', 'DevCommand AI', 'Book Server'].map(title => projectsByTitle.get(title)).filter(Boolean)
 
 function CaseFigure({ slug, study }) {
   if (slug === 'kesari-select-backend') {
@@ -49,7 +51,7 @@ function CaseFigure({ slug, study }) {
 }
 
 function CaseCard({ slug }) {
-  const project = projects.find(item => item.caseStudySlug === slug)
+  const project = projectsBySlug.get(slug)
   const study = CASE_STUDIES[slug]
   return (
     <article className="case-spread">

@@ -4,25 +4,36 @@ import { formatCount, kesariPageLoad, kesariStats } from './siteStats.js'
 export const CASE_STUDIES = {
   'kesari-select-backend': {
     number: '01',
-    title: 'Improving a live travel platform at the backend',
-    subtitle: 'Laravel API performance, ERPNext upgrade, production investigation and image delivery for Kesari Select.',
+    title: 'Laravel APIs, ERP integrations and production performance',
+    subtitle: 'Backend features, ERP exports, approval workflows, production support, API caching and media delivery for Kesari Select.',
     period: '2025 — Present',
     category: 'Client platform',
     tone: 'green',
-    stack: ['Laravel', 'PHP', 'MongoDB', 'ERPNext', 'React', 'Apache', 'AWS S3'],
+    stack: ['Laravel', 'PHP', 'MongoDB', 'ERPNext', 'React', 'Apache', 'AWS S3', 'Docker', 'MySQL', 'Nginx'],
     intro:
-      'I work on the backend and production reliability of Kesari Select’s Travel Assist Platform (TAP), which supplies travel packages and content to the public website. My work spans the Laravel API layer, ERP integration, performance investigations and media delivery.',
+      'I work on Kesari Select’s Travel Assist Platform (TAP), which supports Sales, Land and Air Operations, Cashier, Product and Finance, and supplies travel packages and content to the public website. My work includes Laravel features, ERP integrations and exports, backend approval checks, production releases, performance investigations and media delivery.',
     metrics: [
+      ...kesariStats.map(({ count, label, detail }) => ({ value: formatCount(count) + '+', label, detail })),
+      { value: '700–1,000', label: 'Internal users', detail: 'Team-wide estimate' },
+      { value: kesariPageLoad.before + 's → ' + kesariPageLoad.after + 's', label: 'Observed page load', detail: 'Earlier developer-reported workflow' },
       { value: '~5×', label: 'Faster repeat API responses', detail: 'Observed after cache warm-up' },
       { value: '~0.09s', label: 'Cached package detail response', detail: 'Compared with about 0.5s before caching' },
       { value: '0', label: 'Gallery images served locally', detail: 'After package gallery migration to S3' },
       { value: 'v13 → v14', label: 'ERPNext upgrade', detail: 'TAP integration retained' },
     ],
     challenge:
-      'Public pages were repeatedly rebuilding package and CMS responses, while large gallery images were also being delivered by the application server. During traffic surges, that combination increased pressure on the live service. The first investigation suggested a database bottleneck, but later evidence showed that traffic volume and image delivery were the main causes of a separate slowdown.',
+      'The platform needed reliable ERP exports, backend-enforced approvals and a way to recover records that arrived after scheduled export windows. Production releases also needed verification. More recently, public pages repeatedly rebuilt package and CMS responses while large gallery images were delivered by the application server. During a separate slowdown, the first suspicion was a database bottleneck, but later evidence pointed to traffic volume and image delivery instead.',
     approach:
-      'I investigated production behaviour using application and server logs, database signals and resource checks. I then cached frequently requested public API responses, added safe cache invalidation paths, improved the internal log viewer, upgraded the connected ERPNext system, and moved available package gallery assets to AWS S3. I verified the migrated public image links against their source files and retained the original filenames.',
+      'I built and maintained Laravel features and ERP integrations, staged scheduled exports before delivery, added export logs and lookback checks for late records, and enforced approval rules in the backend. I handled releases and production verification. For later performance work, I compared application and server logs, database signals and resource checks; cached frequently requested public API responses; added safe cache invalidation; improved the internal log viewer; upgraded ERPNext from 13 to 14; and moved available package gallery assets to AWS S3. I checked migrated public image links against source files and retained original filenames.',
     decisions: [
+      {
+        title: 'Keep ERP exports and approvals reliable',
+        body: 'I staged exports before delivery, added logs and lookback checks for late ERP records, and enforced approval rules in the backend. This made missed records easier to identify and recover.',
+      },
+      {
+        title: 'Handle releases and verify production',
+        body: 'I worked across Docker, AWS, Nginx, PHP-FPM and SSL during releases, then checked affected workflows after deployment.',
+      },
       {
         title: 'Measure before deciding the cause',
         body: 'I compared application logs, access and error logs, database activity and server resource use. When later evidence did not support the initial database theory, I corrected the diagnosis instead of treating the first suspicion as fact.',
@@ -49,7 +60,7 @@ export const CASE_STUDIES = {
       },
     ],
     takeaway:
-      'Repeat public API responses became about five times faster after the cache warmed up, with the same response content. After the gallery migration and package refresh, package gallery images in the live listing were served from S3 rather than the application server. The work also improved production diagnosis and delivered the ERPNext upgrade while keeping TAP connected.',
+      'The work covers both the earlier TAP delivery and ERP workflow improvements and the newer production performance work. One optimized workflow’s observed page load fell from about 15 seconds to 3 seconds. Repeat public API responses became about five times faster after cache warm-up, with the same response content. Package gallery images in the live listing moved to S3, and ERPNext was upgraded from version 13 to 14 while keeping TAP connected.',
     note: 'Performance figures are observed project measurements, not a guarantee for every request. Internal infrastructure sizing, traffic timestamps, log excerpts, private endpoints and operational access details are intentionally not published.',
     ctaUrl: 'https://www.kesariselect.com/',
     ctaLabel: 'View public client website',

@@ -17,6 +17,17 @@ function KesariVisual() {
         <div><small>Repeat API response</small><strong>~5× <em>faster</em></strong></div>
         <div className="kv-speed"><span>Before</span><b>~0.50s</b><i /><span>Cached</span><b>~0.09s</b><i className="is-fast" /></div>
       </div>
+      <div className="kv-page-load" aria-label="Observed page load before and after optimization">
+        <div className="kv-page-load-heading"><span>Earlier page-load improvement</span><small>Developer-reported</small></div>
+        <div className="load-plot">
+          {Object.entries(kesariPageLoad).map(([label, seconds]) => (
+            <div className="load-series" key={label}>
+              <span>{label}</span><strong>≈ {seconds}<small>s</small></strong>
+              <i aria-hidden="true" style={{ width: (seconds / kesariPageLoad.before * 100) + '%' }} />
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="kv-workstreams">
         <div><span><FiDatabase /></span><b>API cache</b><small>Public data · safe invalidation</small></div>
         <div><span><FiImage /></span><b>Gallery delivery</b><small>Available images moved to S3</small></div>

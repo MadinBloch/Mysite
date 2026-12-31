@@ -4,44 +4,53 @@ import { formatCount, kesariPageLoad, kesariStats } from './siteStats.js'
 export const CASE_STUDIES = {
   'kesari-select-backend': {
     number: '01',
-    title: 'Laravel APIs and reliable ERP exports',
-    subtitle: 'Backend engineering and production releases for Kesari Select’s Travel Assist Platform.',
+    title: 'Improving a live travel platform at the backend',
+    subtitle: 'Laravel API performance, ERPNext upgrade, production investigation and image delivery for Kesari Select.',
     period: '2025 — Present',
     category: 'Client platform',
     tone: 'green',
-    stack: ['PHP', 'Laravel', 'Frappe / ERP', 'AWS S3', 'Docker', 'MySQL', 'Nginx'],
+    stack: ['Laravel', 'PHP', 'MongoDB', 'ERPNext', 'React', 'Apache', 'AWS S3'],
     intro:
-      'Kesari Select’s Travel Assist Platform (TAP) connects Sales, Land and Air Operations, Cashier, Product, and Finance. I build Laravel features and ERP integrations and handle production deployments.',
+      'I work on the backend and production reliability of Kesari Select’s Travel Assist Platform (TAP), which supplies travel packages and content to the public website. My work spans the Laravel API layer, ERP integration, performance investigations and media delivery.',
     metrics: [
-      ...kesariStats.map(({ count, label, detail }) => ({ value: formatCount(count) + '+', label, detail })),
-      { value: '700–1,000', label: 'Internal users', detail: 'Team-wide estimate' },
-      { value: kesariPageLoad.before + 's → ' + kesariPageLoad.after + 's', label: 'Observed page load', detail: 'Developer-reported' },
+      { value: '~5×', label: 'Faster repeat API responses', detail: 'Observed after cache warm-up' },
+      { value: '~0.09s', label: 'Cached package detail response', detail: 'Compared with about 0.5s before caching' },
+      { value: '0', label: 'Gallery images served locally', detail: 'After package gallery migration to S3' },
+      { value: 'v13 → v14', label: 'ERPNext upgrade', detail: 'TAP integration retained' },
     ],
     challenge:
-      'Late ERP records could miss a scheduled export, and an approval shown in the interface still needed to be enforced in the backend. Teams needed to see what had happened and recover a missed record.',
+      'Public pages were repeatedly rebuilding package and CMS responses, while large gallery images were also being delivered by the application server. During traffic surges, that combination increased pressure on the live service. The first investigation suggested a database bottleneck, but later evidence showed that traffic volume and image delivery were the main causes of a separate slowdown.',
     approach:
-      'I staged scheduled exports before delivery, added export logs and lookback checks for late records, and enforced approval rules in the backend. I handled releases from Docker and AWS setup through production verification. I also recorded an internal TAP walkthrough to help Kesari’s Sales and Operations teams learn the system.',
+      'I investigated production behaviour using application and server logs, database signals and resource checks. I then cached frequently requested public API responses, added safe cache invalidation paths, improved the internal log viewer, upgraded the connected ERPNext system, and moved available package gallery assets to AWS S3. I verified the migrated public image links against their source files and retained the original filenames.',
     decisions: [
       {
-        title: 'Make failures recoverable',
-        body: 'I added export logs and lookback windows so the team could find ERP records that arrived late and include them in a later delivery.',
+        title: 'Measure before deciding the cause',
+        body: 'I compared application logs, access and error logs, database activity and server resource use. When later evidence did not support the initial database theory, I corrected the diagnosis instead of treating the first suspicion as fact.',
       },
       {
-        title: 'Separate prep from publish',
-        body: 'Staging finishes file generation before publishing the export to Finance. That keeps partially generated files out of the delivery path.',
+        title: 'Cache public data with clear expiry rules',
+        body: 'I cached commonly requested package, CMS and supporting public responses. Data without a TAP refresh is retained for a limited period, empty package details are not cached, and relevant refresh actions clear the public cache so updated content can appear.',
       },
       {
-        title: 'Enforce approvals in the workflow',
-        body: 'I check approvals in the workflow itself so finance-sensitive actions follow the same rule across entry points.',
+        title: 'Keep cache controls narrow',
+        body: 'I added a dedicated way for administrators to clear the public website cache without flushing unrelated application cache. Cache hit, miss and clear behaviour is covered by tests.',
       },
       {
-        title: 'Verify each production release',
-        body: 'I handle Docker, EC2, Nginx, PHP-FPM, and SSL for releases and check the affected workflows after deployment.',
+        title: 'Move gallery delivery away from the app server',
+        body: 'I migrated available package gallery images to S3, preserved filenames, checked the new public links against the originals and updated the related package records. Items that were missing or invalid were not silently replaced.',
+      },
+      {
+        title: 'Keep operations visibility useful',
+        body: 'I improved the admin log viewer with contextual log lines, search progress, a live status view and server statistics. I also reduced refresh frequency so the monitoring page itself adds less routine load.',
+      },
+      {
+        title: 'Upgrade ERP without breaking TAP integration',
+        body: 'I upgraded ERPNext from version 13 to 14 and checked that the configured TAP integration continued to exchange the required business data after the upgrade.',
       },
     ],
     takeaway:
-      'Teams can inspect and recover scheduled exports and see where approvals are enforced. On one workflow I optimized, observed page load dropped from about 15 seconds to 3 seconds.',
-    note: 'Platform volumes and page-load times are approximate figures reported by the developer.',
+      'Repeat public API responses became about five times faster after the cache warmed up, with the same response content. After the gallery migration and package refresh, package gallery images in the live listing were served from S3 rather than the application server. The work also improved production diagnosis and delivered the ERPNext upgrade while keeping TAP connected.',
+    note: 'Performance figures are observed project measurements, not a guarantee for every request. Internal infrastructure sizing, traffic timestamps, log excerpts, private endpoints and operational access details are intentionally not published.',
     ctaUrl: 'https://www.kesariselect.com/',
     ctaLabel: 'View public client website',
   },
